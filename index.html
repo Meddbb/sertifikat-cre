@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Caltex Riau Esport Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050a12;
+            --neon-blue: #00f2ff;
+            --gold: #d4af37;
+            --gold-bright: #ffdf00;
+            --text-gray: #a0a0a0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #02050a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Certificate Container */
+        .certificate {
+            position: relative;
+            width: 1000px;
+            height: 700px;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.08) 0%, transparent 70%);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+            transition: transform 0.5s ease;
+        }
+
+        /* Scanning Laser Effect */
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            box-shadow: 0 0 15px var(--neon-blue);
+            z-index: 10;
+            top: -10px;
+            opacity: 0.5;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Animated Tech Corners */
+        .corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--neon-blue);
+            filter: drop-shadow(0 0 8px var(--neon-blue));
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+        .t-l { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .t-r { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .b-l { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .b-r { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+        .certificate:hover .corner {
+            width: 100px;
+            height: 100px;
+            filter: drop-shadow(0 0 15px var(--neon-blue));
+        }
+
+        /* Title Animation */
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #fff;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #fff 40%, var(--text-gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
+            50% { filter: drop-shadow(0 0 25px rgba(0, 242, 255, 0.4)); }
+        }
+
+        /* Winner Name Interaction */
+        .winner-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.8rem;
+            color: #fff;
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+            position: relative;
+        }
+
+        .winner-name:hover {
+            transform: scale(1.1);
+            color: var(--neon-blue);
+            text-shadow: 0 0 30px var(--neon-blue);
+            letter-spacing: 5px;
+        }
+
+        /* Floating Hexagons Backdrop */
+        .floating-hex {
+            position: absolute;
+            font-size: 20rem;
+            color: rgba(212, 175, 55, 0.03);
+            z-index: 0;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(0deg); }
+            50% { transform: translate(-50%, -53%) translateY(-20px) rotate(5deg); }
+        }
+
+        /* Particles/Dots Grid */
+        .grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--neon-blue) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* Footer & Signatures */
+        .footer {
+            position: absolute;
+            bottom: 60px;
+            width: 80%;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .sig-line {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .sig-line::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--gold);
+            left: 50%;
+            top: -2px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .label {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* Glitch Effect on Brand */
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .brand:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="certificate">
+        <div class="grid"></div>
+        <div class="scan-line"></div>
+        <div class="floating-hex" style="top: 50%; left: 50%;">⬢</div>
+
+        <div class="corner t-l"></div>
+        <div class="corner t-r"></div>
+        <div class="corner b-l"></div>
+        <div class="corner b-r"></div>
+
+        <div class="brand">Caltex Riau Esport</div>
+        <h1 class="title">CHAMPION</h1>
+        <div style="color: var(--gold); letter-spacing: 5px; font-weight: bold; margin-top: -10px;">PRO LEAGUE 2026</div>
+
+        <div style="margin-top: 60px; text-align: center; z-index: 5;">
+            <div style="color: var(--text-gray); letter-spacing: 3px; font-size: 0.9rem;">CERTIFICATE OF EXCELLENCE</div>
+            <div class="winner-name" title="Player One">SKYLARK_NINJA</div>
+            <p style="max-width: 500px; color: #fff; opacity: 0.8; line-height: 1.6; margin: 0 auto;">
+                Telah membuktikan dominasi taktis dan ketajaman mekanik yang luar biasa dalam turnamen kasta tertinggi 
+                <span style="color: var(--neon-blue);">Caltex Riau Esport</span>.
+            </p>
+        </div>
+
+        <div class="footer">
+            <div>
+                <div class="sig-line"></div>
+                <div class="label">Head of Organizer</div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="color: var(--neon-blue); font-family: monospace; font-size: 0.7rem; margin-bottom: 5px;">VERIFIED ID</div>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=CALTEX-RIAU-WINNER-2026&color=00f2ff&bgcolor=050a12" alt="QR Verify" style="opacity: 0.7;">
+            </div>
+
+            <div>
+                <div class="sig-line"></div>
+                <div class="label">Pekanbaru, April 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animasi mengikuti gerakan mouse sedikit (Parallax)
+        const cert = document.querySelector('.certificate');
+        document.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+            cert.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
